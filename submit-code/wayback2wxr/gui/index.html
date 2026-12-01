@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wayback2wxr</title>
+<style>
+:root {
+	color-scheme: light dark;
+	--bg: #f6f7f7; --panel: #fff; --text: #1e1e1e; --muted: #646970; --line: #dcdcde;
+	--accent: #2271b1; --accent-text: #fff; --ok: #00703c; --warn: #996800; --bad: #b32d2e;
+	--warn-bg: #fcf9e8; --bad-bg: #fcf0f1; --ok-bg: #edfaef; --code-bg: #f0f0f1;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #1d2327; --panel: #2c3338; --text: #f0f0f1; --muted: #a7aaad; --line: #50575e;
+		--accent: #72aee6; --accent-text: #1d2327; --ok: #68de7c; --warn: #f2d675; --bad: #f86368;
+		--warn-bg: #3a3420; --bad-bg: #3d2425; --ok-bg: #1f3a28; --code-bg: #1d2327;
+	}
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; }
+header .sub { color: var(--muted); font-size: 13px; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+section.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; margin-bottom: 16px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 16px 0 8px; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.hint { color: var(--muted); font-size: 13px; font-weight: normal; margin: 2px 0 0; }
+input[type=text], input[type=url], input[type=number], input[type=date], textarea {
+	width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: var(--panel); color: var(--text);
+}
+input[type=number] { width: 7em; }
+input:disabled { opacity: .5; }
+input[type=date] { width: 12em; }
+textarea { min-height: 80px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: normal; margin: 10px 0 0; }
+.check input { margin-top: 4px; }
+.inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+details { margin-top: 16px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+button, a.button {
+	display: inline-block; padding: 8px 16px; border-radius: 4px; border: 1px solid var(--accent); background: var(--panel);
+	color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+button.primary, a.button.primary { background: var(--accent); color: var(--accent-text); }
+button:disabled { opacity: .5; cursor: default; }
+button.link { border: 0; padding: 0; background: none; color: var(--accent); font-weight: normal; text-decoration: underline; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+.error { background: var(--bad-bg); color: var(--bad); border-radius: 4px; padding: 10px 12px; margin-top: 12px; white-space: pre-wrap; }
+.note { background: var(--warn-bg); border-radius: 4px; padding: 10px 12px; margin: 12px 0; }
+.good { background: var(--ok-bg); border-radius: 4px; padding: 10px 12px; margin: 12px 0; }
+.muted { color: var(--muted); }
+.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.toolbar input[type=text] { flex: 1; min-width: 180px; }
+.list { border: 1px solid var(--line); border-radius: 4px; max-height: 420px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { position: sticky; top: 0; background: var(--panel); font-size: 13px; color: var(--muted); }
+td.n { color: var(--muted); text-align: right; width: 3em; }
+td.d { white-space: nowrap; color: var(--muted); width: 7.5em; }
+td.t { word-break: break-word; }
+td.t .title { color: var(--muted); }
+tr.sep td { background: var(--code-bg); font-weight: 600; font-size: 13px; }
+.badge { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 3px; margin-left: 6px; background: var(--code-bg); color: var(--muted); white-space: nowrap; }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.bar { height: 10px; background: var(--code-bg); border-radius: 5px; overflow: hidden; margin: 12px 0 6px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; transition: width .4s; }
+.bar.busy > div { width: 30%; animation: busy 1.4s ease-in-out infinite; }
+@keyframes busy { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+#run-status { overflow-wrap: anywhere; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow: auto; font-size: 12.5px; line-height: 1.45; max-height: 360px; white-space: pre-wrap; word-break: break-word; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0; }
+.stat { border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; }
+.stat b { display: block; font-size: 20px; }
+.stat span { color: var(--muted); font-size: 13px; }
+ul.tight { margin: 6px 0; padding-left: 20px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+	<h1>wayback2wxr</h1>
+	<span class="sub">Rebuild a lost WordPress blog from the Wayback Machine · version __VERSION__</span>
+</header>
+<main>
+
+<!-- 1. Which site -->
+<section class="panel" id="view-form" hidden>
+	<h2>1. Which site?</h2>
+	<form id="form-discover">
+		<label for="site">Old site address, or a Wayback Machine snapshot link</label>
+		<input type="text" id="site" name="site" placeholder="https://example.com or https://web.archive.org/web/20190101000000/example.com" autocomplete="off" required>
+		<p class="hint">A snapshot link (copied from web.archive.org while viewing the site) rebuilds the site as it was on that date.</p>
+
+		<div id="window-box" hidden>
+			<label class="check"><input type="checkbox" id="within" name="within">
+				<span>Only use captures near the snapshot date
+				<span class="hint" style="display:block">Use this when the domain later changed hands or the site was rebuilt. Posts with no capture in the window are held back and listed.</span></span></label>
+			<div class="inline" style="margin:8px 0 0 26px">Within <input type="number" id="withinDays" name="withinDays" min="1" value="90"> days before or after <span id="snap-date" class="muted"></span></div>
+		</div>
+
+		<details id="more-discover">
+			<summary>More options</summary>
+			<label for="at">Snapshot date <span class="hint">(plain address only: prefer captures closest to this date)</span></label>
+			<input type="date" id="at" name="at">
+			<label for="to">Ignore captures after <span class="hint">(the domain was parked, sold, hacked or rebuilt after this day)</span></label>
+			<input type="date" id="to" name="to">
+			<label class="check"><input type="checkbox" name="pages" checked> Include pages (About, Contact, …), not just posts</label>
+			<label class="check"><input type="checkbox" name="listings" checked> Read listing pages (home, archives, categories) to find more posts</label>
+			<label class="check"><input type="checkbox" name="postname"> The blog's post addresses were just <code>/post-name/</code> (no dates)</label>
+			<label class="check"><input type="checkbox" name="allFeeds"> Read every archived copy of the feed (slower; can find more posts)</label>
+			<label class="check"><input type="checkbox" name="rediscover"> Start over: ignore the list saved from an earlier run</label>
+			<label for="extraUrls">Extra post addresses <span class="hint">(one per line; posts you know existed that weren't found)</span></label>
+			<textarea id="extraUrls" name="extraUrls"></textarea>
+		</details>
+
+		<div class="error" id="form-error" hidden></div>
+		<div class="actions"><button class="primary" type="submit">Find posts</button><span class="muted">This reads the archive and can take a minute or two.</span></div>
+	</form>
+</section>
+
+<!-- 2. Pick posts -->
+<section class="panel" id="view-list" hidden>
+	<h2>2. Choose what to rebuild</h2>
+	<div id="list-intro"></div>
+	<div class="toolbar">
+		<input type="text" id="filter" placeholder="Filter by address or title">
+		<button type="button" class="link" id="sel-all">Select all</button>
+		<button type="button" class="link" id="sel-none">Select none</button>
+		<span id="sel-count" class="muted"></span>
+	</div>
+	<p class="hint">Untick spam, test posts, and anything posted by a later owner of the domain.</p>
+	<div class="list"><table><thead><tr><th></th><th>#</th><th>Date</th><th>Address</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+	<form id="form-build">
+		<h3>Build options</h3>
+		<label for="newUrl">New address <span class="hint">(optional: if the site is coming back at a different domain, its own links are pointed there)</span></label>
+		<input type="text" id="newUrl" name="newUrl" placeholder="https://new-domain.com">
+		<label>Create posts and pages as</label>
+		<label class="check"><input type="radio" name="status" value="draft" checked> Drafts (recommended: nothing is published or emailed to subscribers)</label>
+		<label class="check"><input type="radio" name="status" value="publish"> Published</label>
+		<details>
+			<summary>More options</summary>
+			<label for="siteTitle">Site title in the file <span class="hint">(default: the blog's own title)</span></label>
+			<input type="text" id="siteTitle" name="siteTitle">
+			<label class="check"><input type="checkbox" name="checkImages" checked> Check every image against the archive (slower, but finds missing images)</label>
+			<label class="check"><input type="checkbox" name="includeUnconfirmed"> Treat feed terms never seen on a page as categories, not tags</label>
+			<label for="maxCaptures">Captures to try per post <span class="hint">(leave empty for the default)</span></label>
+			<input type="number" id="maxCaptures" name="maxCaptures" min="1">
+		</details>
+		<div class="error" id="build-error" hidden></div>
+		<div class="actions">
+			<button class="primary" type="submit" id="build-btn">Build</button>
+			<button type="button" id="back-form">Back</button>
+			<span class="muted">The archive is slow: expect 10–60 seconds per item.</span>
+		</div>
+	</form>
+</section>
+
+<!-- 3. Running -->
+<section class="panel" id="view-run" hidden>
+	<h2 id="run-title">Working…</h2>
+	<div class="bar" id="bar"><div></div></div>
+	<div id="run-status" class="muted"></div>
+	<div class="error" id="run-error" hidden></div>
+	<details id="log-box"><summary>Details</summary><pre id="log"></pre></details>
+	<div class="actions">
+		<button type="button" id="cancel">Cancel</button>
+		<button type="button" id="run-back" hidden>Back</button>
+	</div>
+</section>
+
+<!-- 4. Result -->
+<section class="panel" id="view-result" hidden>
+	<h2 id="result-title">3. Import file ready</h2>
+	<div id="result-status"></div>
+	<div class="stats" id="stats"></div>
+	<div id="result-notes"></div>
+	<div class="actions">
+		<a class="button primary" id="dl-wxr" href="#">Download the import file</a>
+		<a class="button" id="dl-summary" href="#">Download the summary</a>
+		<button type="button" id="reveal">Show in Finder</button>
+	</div>
+	<p class="hint" id="result-path"></p>
+	<h3>Next steps</h3>
+	<ol class="tight">
+		<li>On the WordPress site: <b>Tools → Import → WordPress</b>, upload the file, and tick <b>Download and import file attachments</b>.</li>
+		<li>Images in post bodies still load from web.archive.org: move them into the Media Library with a plugin that imports external images.</li>
+		<li>Publish each draft from the editor: <b>Bulk actions → Edit → Published</b> gives every draft today's date.</li>
+		<li>Work through the summary below: held posts, missing images, menu, permalinks, forms.</li>
+	</ol>
+	<details open><summary>Summary</summary><pre id="summary"></pre></details>
+	<div class="actions">
+		<button type="button" id="to-list">Change the selection</button>
+		<button type="button" id="new-site">Another site</button>
+	</div>
+</section>
+
+</main>
+<script>
+const TOKEN = '__TOKEN__';
+const $ = (id) => document.getElementById(id);
+const views = ['form', 'list', 'run', 'result'];
+let S = null;            // last /api/state
+let view = 'form';
+let selected = new Set();
+let lastJobStart = null;
+let pollTimer = null;
+
+function h(tag, attrs = {}, ...kids) {
+	const el = document.createElement(tag);
+	for (const [k, v] of Object.entries(attrs)) {
+		if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+	}
+	for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+	return el;
+}
+
+async function api(method, url, body) {
+	const r = await fetch(url, { method, headers: { 'content-type': 'application/json', 'x-token': TOKEN }, body: body ? JSON.stringify(body) : undefined });
+	const data = await r.json().catch(() => ({}));
+	if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+	return data;
+}
+
+function show(v) {
+	view = v;
+	for (const x of views) $('view-' + x).hidden = x !== v;
+	window.scrollTo(0, 0);
+}
+
+function formData(form) {
+	const o = {};
+	for (const el of form.elements) {
+		if (!el.name) continue;
+		if (el.type === 'checkbox') o[el.name] = el.checked;
+		else if (el.type === 'radio') { if (el.checked) o[el.name] = el.value; }
+		else o[el.name] = el.value;
+	}
+	return o;
+}
+
+function fillForm(form, o) {
+	if (!o) return;
+	for (const el of form.elements) {
+		if (!el.name || !(el.name in o)) continue;
+		if (el.type === 'checkbox') el.checked = !!o[el.name];
+		else if (el.type === 'radio') el.checked = el.value === o[el.name];
+		else el.value = o[el.name] == null ? '' : o[el.name];
+	}
+}
+
+// --- 1. form -------------------------------------------------------------
+const snapRe = /web\.archive\.org\/web\/(\d{4})(\d{2})?(\d{2})?/;
+function updateWindowBox() {
+	const m = snapRe.exec($('site').value);
+	const at = m ? `${m[1]}-${m[2] || '01'}-${m[3] || '01'}` : $('at').value;
+	$('window-box').hidden = !at;
+	$('snap-date').textContent = at ? `the snapshot date (${at})` : '';
+	$('at').disabled = !!m;
+}
+$('site').addEventListener('input', updateWindowBox);
+$('at').addEventListener('input', updateWindowBox);
+
+$('form-discover').addEventListener('submit', async (e) => {
+	e.preventDefault();
+	$('form-error').hidden = true;
+	try {
+		await api('POST', '/api/discover', formData(e.target));
+		await refresh();
+	} catch (err) { $('form-error').textContent = err.message; $('form-error').hidden = false; }
+});
+
+// --- 2. list -------------------------------------------------------------
+function badge(text, warn) { return h('span', { class: 'badge' + (warn ? ' warn' : '') }, text); }
+
+function renderList() {
+	const d = S.discovery;
+	if (!selected) selected = new Set(allItems().map((p) => p.url));
+	const intro = $('list-intro');
+	intro.replaceChildren();
+	const nCaptured = d.posts.filter((p) => p.captured).length;
+	intro.append(h('p', {}, h('b', {}, `${d.posts.length} posts`), d.pages.length ? [' and ', h('b', {}, `${d.pages.length} pages`)] : '', ` found on ${d.host}`,
+		` (${nCaptured} posts with their own archived page).`));
+	if (d.window) intro.append(h('p', { class: 'muted' }, `Only captures from ${d.window.from} to ${d.window.to} (within ${d.within} days of ${d.at}).${d.lateLeftOut ? ` ${d.lateLeftOut} later item(s) left out.` : ''}`));
+	else if (d.at) intro.append(h('p', { class: 'muted' }, `Snapshot date ${d.at}: each item's capture closest to it is used first.`));
+	const heldN = d.posts.filter((p) => p.held).length;
+	if (heldN) intro.append(h('div', { class: 'note' }, `${heldN} post(s) have no capture inside the window and will be held back. After the build you can widen the window for them.`));
+	if (!d.posts.length && !d.pages.length) intro.append(h('div', { class: 'error' }, 'Nothing found. The archive may have this blog under another address: try the www. version, another domain, or a subfolder. Under More options, "Read every archived copy of the feed" and "Extra post addresses" can help.'));
+
+	const tbody = $('rows');
+	tbody.replaceChildren();
+	const q = $('filter').value.trim().toLowerCase();
+	const row = (p, i, isPage) => {
+		const text = `${p.slug} ${p.title}`.toLowerCase();
+		if (q && !text.includes(q)) return null;
+		const cb = h('input', { type: 'checkbox', 'aria-label': p.slug });
+		cb.checked = selected.has(p.url);
+		cb.addEventListener('change', () => { cb.checked ? selected.add(p.url) : selected.delete(p.url); countSel(); });
+		const tags = [];
+		if (isPage) { if (p.home) tags.push(badge('front page')); }
+		else {
+			if (p.held) tags.push(badge('no capture near the snapshot: will be held', true));
+			else if (p.kind === 'candidate') tags.push(badge('post or page?'));
+			else if (!p.captured && p.inFeed) tags.push(badge('feed only'));
+			else if (!p.captured && p.inListing) tags.push(badge('listing only'));
+		}
+		return h('tr', {}, h('td', {}, cb), h('td', { class: 'n' }, String(i + 1)), h('td', { class: 'd' }, p.date || ''),
+			h('td', { class: 't' }, h('div', {}, isPage ? (p.home ? '/ (front page)' : p.slug) : p.slug, tags), p.title ? h('div', { class: 'title' }, p.title) : null));
+	};
+	if (d.posts.length) tbody.append(h('tr', { class: 'sep' }, h('td', { colspan: 4 }, 'Posts')));
+	d.posts.forEach((p, i) => { const r = row(p, i, false); if (r) tbody.append(r); });
+	if (d.pages.length) {
+		tbody.append(h('tr', { class: 'sep' }, h('td', { colspan: 4 }, 'Pages (built as pages when the archived copy is a WordPress page)')));
+		d.pages.forEach((p, i) => { const r = row(p, d.posts.length + i, true); if (r) tbody.append(r); });
+	}
+	countSel();
+}
+
+function allItems() { return S && S.discovery ? [...S.discovery.posts, ...S.discovery.pages] : []; }
+function countSel() {
+	const n = allItems().filter((p) => selected.has(p.url)).length;
+	$('sel-count').textContent = `${n} of ${allItems().length} selected`;
+	$('build-btn').textContent = `Build ${n} item${n === 1 ? '' : 's'}`;
+	$('build-btn').disabled = !n;
+}
+$('filter').addEventListener('input', renderList);
+$('sel-all').addEventListener('click', () => { visibleItems().forEach((p) => selected.add(p.url)); renderList(); });
+$('sel-none').addEventListener('click', () => { visibleItems().forEach((p) => selected.delete(p.url)); renderList(); });
+function visibleItems() { const q = $('filter').value.trim().toLowerCase(); return allItems().filter((p) => !q || `${p.slug} ${p.title}`.toLowerCase().includes(q)); }
+$('back-form').addEventListener('click', () => show('form'));
+
+$('form-build').addEventListener('submit', async (e) => {
+	e.preventDefault();
+	$('build-error').hidden = true;
+	try {
+		const o = formData(e.target);
+		o.urls = allItems().filter((p) => selected.has(p.url)).map((p) => p.url);
+		await api('POST', '/api/build', o);
+		await refresh();
+	} catch (err) { $('build-error').textContent = err.message; $('build-error').hidden = false; }
+});
+
+// --- 3. running ----------------------------------------------------------
+function renderRun() {
+	const j = S.job;
+	$('run-title').textContent = j.kind === 'discover' ? 'Finding posts in the archive…' : 'Building the import file…';
+	const bar = $('bar');
+	if (j.progress && j.progress.total && j.running) { bar.classList.remove('busy'); bar.firstElementChild.style.width = `${Math.max(2, Math.round(100 * j.progress.done / j.progress.total))}%`; }
+	else { bar.classList.toggle('busy', j.running); bar.firstElementChild.style.width = j.running ? '' : '100%'; }
+	const secs = Math.round((Date.now() - j.startedAt) / 1000);
+	const elapsed = secs < 60 ? `${secs}s` : `${Math.floor(secs / 60)}m ${secs % 60}s`;
+	$('run-status').textContent = j.running
+		? (j.progress ? `${j.progress.done} of ${j.progress.total} · ${j.progress.last} · ${elapsed}` : `${elapsed} · ${j.log[j.log.length - 1] || ''}`)
+		: '';
+	$('run-error').hidden = !j.error;
+	$('run-error').textContent = j.error || '';
+	const log = $('log');
+	const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 20;
+	log.textContent = j.log.join('\n');
+	if (atBottom) log.scrollTop = log.scrollHeight;
+	if (!j.running && j.error) $('log-box').open = true;
+	$('cancel').hidden = !j.running;
+	$('run-back').hidden = j.running;
+}
+$('cancel').addEventListener('click', async () => { $('cancel').disabled = true; try { await api('POST', '/api/cancel'); } finally { $('cancel').disabled = false; } });
+$('run-back').addEventListener('click', () => show(S.job.kind === 'build' && S.discovery ? 'list' : 'form'));
+
+// --- 4. result -----------------------------------------------------------
+function renderResult() {
+	const r = S.result;
+	const st = $('result-status');
+	$('result-title').textContent = r.built ? '3. Import file ready' : '3. Nothing built yet';
+	st.replaceChildren(!r.built
+		? h('div', { class: 'note' }, 'None of the selected items could be built, so the import file is empty. See below.')
+		: r.clean
+			? h('div', { class: 'good' }, 'Built clean: nothing needs attention before import.')
+			: h('div', { class: 'note' }, 'Built, with items that need attention. They are listed below and in the summary.'));
+	$('dl-wxr').hidden = !r.built;
+	const stat = (n, label) => h('div', { class: 'stat' }, h('b', {}, String(n)), h('span', {}, label));
+	$('stats').replaceChildren(stat(`${r.built} / ${r.selected}`, 'items built'), stat(r.held.length, 'held back'),
+		stat(r.failed.length, 'failed'), stat(r.images.missing, 'images missing from the archive'));
+
+	const notes = $('result-notes');
+	notes.replaceChildren();
+	if (r.heldOutsideWindow && r.widenTo) {
+		const days = r.held.filter((x) => typeof x.days === 'number').map((x) => x.days);
+		const btn = h('button', { type: 'button', class: 'primary' }, `Widen to ${r.widenTo} days and rebuild them`);
+		btn.addEventListener('click', async () => { btn.disabled = true; try { await api('POST', '/api/widen', { days: r.widenTo }); await refresh(); } catch (err) { alert(err.message); btn.disabled = false; } });
+		notes.append(h('div', { class: 'note' },
+			h('p', { style: 'margin-top:0' }, `${r.heldOutsideWindow} held item(s) have captures outside the ${r.within}-day window, ${Math.min(...days)}–${Math.max(...days)} days from the snapshot. Widening the window brings them in (posts already built are kept).`),
+			btn));
+	}
+	if (r.held.length) notes.append(h('p', {}, h('b', {}, 'Held back (not in the file): '), r.held.map((x) => x.slug + (typeof x.days === 'number' ? ` (${x.days} d)` : '')).join(', ')));
+	if (r.partial.length) notes.append(h('p', {}, h('b', {}, 'Possibly cut off: '), r.partial.join(', ')));
+	if (r.failed.length || r.images.unknown) {
+		const btn = h('button', { type: 'button' }, 'Try again (keeps finished items)');
+		btn.addEventListener('click', async () => { btn.disabled = true; try { await api('POST', '/api/build', { ...S.build, resume: true }); await refresh(); } catch (err) { alert(err.message); btn.disabled = false; } });
+		notes.append(h('div', { class: 'note' }, h('p', { style: 'margin-top:0' },
+			[r.failed.length ? `${r.failed.length} item(s) failed: ${r.failed.join(', ')}.` : '', r.images.unknown ? ` ${r.images.unknown} image lookup(s) failed (archive errors).` : ''].join(' ').trim(),
+			' The archive is often busy: trying again usually works.'), btn));
+	}
+	$('dl-wxr').href = `/download/wxr?t=${TOKEN}`;
+	$('dl-summary').href = `/download/summary?t=${TOKEN}`;
+	$('result-path').textContent = `Saved as ${r.out}`;
+	$('reveal').textContent = /Mac/.test(navigator.platform) ? 'Show in Finder' : 'Show in folder';
+	$('summary').textContent = r.summary;
+}
+$('reveal').addEventListener('click', () => api('POST', '/api/reveal', {}).catch((e) => alert(e.message)));
+$('to-list').addEventListener('click', () => { renderList(); show('list'); });
+$('new-site').addEventListener('click', () => { $('form-discover').reset(); $('form-build').reset(); updateWindowBox(); show('form'); });
+
+// --- state ---------------------------------------------------------------
+async function refresh() {
+	try { S = await api('GET', '/api/state'); } catch (e) { return; }
+	const j = S.job;
+	if (j && j.startedAt !== lastJobStart) {
+		// A new run: when a discovery finishes, start from everything selected (like answering "y").
+		lastJobStart = j.startedAt;
+		if (j.kind === 'discover') selected = null;
+	}
+	if (j && j.running) { show('run'); renderRun(); schedule(1000); return; }
+	clearTimeout(pollTimer);
+	if (j && j.error) { show('run'); renderRun(); if (S.discovery && j.kind === 'build') renderList(); return; }
+	if (S.discovery) {
+		if (selected === null) selected = new Set(allItems().map((p) => p.url));
+		else if (S.build && S.build.urls && !selected.size) selected = new Set(S.build.urls);
+	}
+	if (j && j.kind === 'build' && S.result) { renderResult(); show('result'); return; }
+	if (S.discovery && (!j || j.kind === 'discover' || !S.result)) { renderList(); show('list'); return; }
+	show('form');
+}
+function schedule(ms) { clearTimeout(pollTimer); pollTimer = setTimeout(refresh, ms); }
+
+(async () => {
+	S = await api('GET', '/api/state').catch(() => null);
+	if (S && S.form) { fillForm($('form-discover'), S.form); }
+	if (S && S.build) { fillForm($('form-build'), S.build); selected = new Set(S.build.urls || []); }
+	if (S && S.job) lastJobStart = S.job.startedAt;
+	updateWindowBox();
+	// A saved selection that matches nothing in this list (another site's): start from everything.
+	if (S && S.discovery && !allItems().some((p) => selected.has(p.url))) selected = new Set(allItems().map((p) => p.url));
+	await refresh();
+})();
+</script>
+</body>
+</html>
