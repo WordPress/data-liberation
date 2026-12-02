@@ -12,3 +12,4 @@ We are in the process of creating a comprehensive guide to help users migrate fr
 
 - **Share Your Experience:** Share your personal experience or best practices that can benefit others going through the migration process.
 
+Here is a plugin that converts Divi 4 shortcodes to core blocks: [EDH Block Converter for Divi](https://github.com/EncodeDotHost/edh-block-converter-for-divi). It is new and untested by the Data Liberation team, so try it on a staging copy first.
