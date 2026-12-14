@@ -110,3 +110,7 @@ Check the content width, Columns settings, gap, image sizes, and responsive stac
 ### Forms or tracking look correct but fail
 
 Submit forms and inspect the browser network log, server mail log, webhook responses, consent state, and analytics events. Visual parity does not prove that integrations are connected.
+
+## Tools
+
+Here is a plugin that converts Divi 4 shortcodes to core blocks: [EDH Block Converter for Divi](https://github.com/EncodeDotHost/edh-block-converter-for-divi). It is new and untested by the Data Liberation team, so try it on a staging copy first.
