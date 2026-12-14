@@ -82,7 +82,7 @@ wp import ../migration-export/wordpress.2026-08-22.000.xml \
   --skip=image_resize
 ```
 
-Use `--authors=skip` or `--authors=update` only when that mapping is intentional. If the export contains several files, import them in the order produced by the exporter and verify the item counts after each file.
+Use `--authors=skip` or `--authors=mapping.csv` only when that mapping is intentional. If the export contains several files, import them in the order produced by the exporter and verify the item counts after each file.
 
 If the source site is publicly reachable and you want attachments downloaded, allow the importer to fetch them. If it is private, copy the uploads separately or expect attachment records without local files.
 
@@ -94,7 +94,7 @@ Run counts on both sites and compare them:
 wp post list --post_type=post --format=count
 wp post list --post_type=page --format=count
 wp term list category --format=count
-wp media list --format=count
+wp post list --post_type=attachment --format=count
 ```
 
 Open representative posts, pages, archives, and media items. Check featured images, internal links, author attribution, comments, custom fields, blocks, shortcodes, and scheduled dates.
