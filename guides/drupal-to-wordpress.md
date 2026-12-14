@@ -31,3 +31,14 @@ An importer moves content; it does not recreate every Drupal module or theme. Ma
 - Take a final backup, put Drupal into maintenance mode during cutover, and point the domain to WordPress only after the checks pass.
 
 For general importer guidance and troubleshooting, see [Importing Content](https://developer.wordpress.org/advanced-administration/wordpress/import/).
+
+Before using a third-party migration tool or tutorial, check that it is still maintained and compatible with your Drupal and WordPress versions. Test the migration on a copy of the site before running it on a live WordPress installation.
+
+## Migration resources
+
+1. [FG Drupal to WordPress](https://wordpress.org/plugins/fg-drupal-to-wp/): This plugin migrates articles, stories, pages, categories, tags, and images. The plugin description says it has been tested with Drupal 4 to 11.
+2. [This tutorial](https://migratecontent.com/drupal-to-wordpress-migration-sql-queries-explained/) explains the SQL queries involved in a Drupal to WordPress migration, including a workaround for duplicate terms.
+
+## Archived resources
+
+- [Drupal2WordPress Plugin](https://github.com/jpSimkins/Drupal2WordPress-Plugin): This archived plugin imported terms, content, media, comments, and users. Because the repository is archived, review it carefully before considering it for a current migration.
