@@ -15,6 +15,7 @@ Explore the curated list of guides tailored to various platforms. Each guide is 
 - [RSS to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/rss-to-wordpress.md)
 - [Blogger to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/blogger-to-wordpress.md)
 - [Drupal to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/drupal-to-wordpress.md)
+- [Twitter to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/twitter-to-wordpress.md)
 - [Textpattern to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/textpattern-to-wordpress.md)
 - [Movable Type or TypePad to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/movable-type-to-wordpress.md)
 - [Joomla to WordPress](https://github.com/WordPress/move-to-wp/blob/trunk/guides/joomla-to-wordpress.md)
