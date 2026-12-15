@@ -12,6 +12,8 @@ Moving a Twitter archive into WordPress is different from importing a blog. Deci
 
 The WordPress [importing content documentation](https://developer.wordpress.org/advanced-administration/wordpress/import/#twitter) lists **Get Your Twitter Timeline into WordPress** as an example of a Twitter importer. Review the plugin’s current support, privacy policy, and API requirements before installing it. A plugin may require a Twitter/X developer application, and the available API access can change over time.
 
+If you have already downloaded your archive and want to avoid the API, [Archive Twitter to WP](https://github.com/shawnhooper/twitter-archive-to-wp) is a WP-CLI importer that turns the archive into a custom post type. It was last updated in December 2022, so test it on a staging site first.
+
 1. Install a maintained importer on staging and follow its connection or archive-upload instructions.
 2. Grant only the access the importer needs. Never paste API keys into a post, issue, or public repository.
 3. Map the Twitter account to a WordPress author and choose the destination post type, status, date handling, and media behavior.
