@@ -6,6 +6,33 @@ WordPress will give you powerful tools through 5 development phases to reclaim, 
 
 Rather than each person or organization needing to figure out a migration pathway, the WordPress community is coming together to provide the tools and guides for *all*. Everyone is welcome to share their knowledge and creations to facilitate others' transitions to WordPress and within WordPress. 
 
+## Move your site
+
+Start with what you have today.
+
+| You have | Start here |
+|---|---|
+| A live site on Wix, Squarespace, Webflow, or another website builder | [Copy a live site](#copy-a-live-site), or follow a [platform guide](guides/README.md#platforms) to move the content without the design |
+| A WordPress site you can log in to | [WordPress to WordPress](guides/wordpress-to-wordpress.md) |
+| A WordPress site you can't log in to | Ask your host for access or a backup first, because only those contain the whole site. Otherwise, [copy the public pages](#copy-a-live-site) |
+| A static HTML site, as files or a ZIP | [Static Site Importer](https://github.com/Automattic/static-site-importer), which has a demo that runs in your browser |
+| A WordPress site built with Elementor, Divi, or another page builder | [Page builder guides](guides/README.md#page-builders) |
+| An export file from another platform | [Platform guides](guides/README.md#platforms) |
+
+### Copy a live site
+
+This turns the public pages of a website into a WordPress site on your own computer, with the design and editable blocks. It is in beta.
+
+1. Install [WordPress Studio](https://wordpress.studio/), which is free.
+2. Choose **Add site**, then **Import**.
+3. Enter your site's address under **Import from a website URL** and choose **Import**.
+4. Check the site's name and choose **Add site**. The import can take a few minutes.
+5. Compare each page with the original.
+
+It copies only what a visitor can see. Orders, customer accounts, drafts, and private pages stay behind, and complex layouts may need fixing by hand. Copy only sites you own or have permission to move.
+
+[Data Liberation Agent](https://github.com/Automattic/data-liberation-agent) copies the site and [Static Site Importer](https://github.com/Automattic/static-site-importer) turns the copy into WordPress. If a page comes across badly, open an issue in the Static Site Importer repository with its address.
+
 ## 5 development phases
 
 * [Phase 1: Migration Guides and Community Tools](https://github.com/WordPress/data-liberation/discussions/77)
