@@ -1,0 +1,17 @@
+{
+  "name": "wayback2wxr",
+  "version": "0.4.0",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "author": "Automattic Inc.",
+  "description": "Rebuild a WordPress blog's posts and pages from Internet Archive (Wayback Machine) captures as a WXR import file",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/smoke.test.js"
+  },
+  "dependencies": {
+    "linkedom": "0.18.12"
+  }
+}

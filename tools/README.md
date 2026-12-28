@@ -9,6 +9,10 @@ This is a curated list of valuable tools and resources created by our community 
 - [Data Liberation Agent](https://github.com/Automattic/data-liberation-agent) - Command line tool that copies any live website as static HTML
 - [WEFG](wefg) - Tools for generating WordPress WXR from any CMS, including custom ones
 
+### Recovering a lost site
+
+- [wayback2wxr](wayback2wxr) - Command line tool that rebuilds a lost WordPress blog from the Internet Archive as a WordPress import file
+
 ### Importing
 
 - [Static Site Importer](https://github.com/Automattic/static-site-importer) - Plugin that turns a static HTML site into WordPress pages and a theme

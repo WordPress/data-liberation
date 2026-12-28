@@ -22,4 +22,4 @@ You need to answer yes to the following items:
 
 # Review Process
 
-Code reviews occur on the GitHub Pull request. After passing the review, we'll create a new repository WordPress/{my code} so others can use and contributor to your tool. Thanks~ 
+Code reviews occur on the GitHub Pull request. After passing the review, we'll move your code into the [`tools`](../tools) folder and add it to the tools list, so others can use it and contribute to it. Thanks~ 
