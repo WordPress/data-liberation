@@ -7,6 +7,8 @@ This guide covers two migration paths:
 - A **content migration**, which moves posts, pages, media references, comments, terms, and authors through WXR files.
 - A **full-site migration**, which moves the database and `wp-content` and is appropriate when the target should become a copy of the source.
 
+If you only have administrator access to the source, or the site is too large to export in one go, [copy it with Reprint](wordpress-to-wordpress.md#copy-the-whole-site-with-reprint) instead.
+
 Do not mix the two paths casually. A WXR import does not include site options or the media files themselves, while a database restore replaces the target site's existing data.
 
 ## Before you start
