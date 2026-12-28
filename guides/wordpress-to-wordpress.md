@@ -1,13 +1,45 @@
 # WordPress to WordPress
 
-There are two ways to move a WordPress site. Choose by what you need at the other end.
+There are three ways to move a WordPress site. Choose by what you need at the other end, and by the access you have to your current host.
 
 | You want | Use | What moves |
 |---|---|---|
-| The same site somewhere else | [Reprint](#copy-the-whole-site-with-reprint) | Files and database: content, media, users, settings, themes, and plugins |
+| The whole site, and your host gives you SSH access | [WordPress Studio](#copy-the-whole-site-with-wordpress-studio) | Content, media, settings, themes, and plugins |
+| The whole site, without SSH access | [Reprint](#copy-the-whole-site-with-reprint) | Files and database: content, media, users, settings, themes, and plugins |
 | Your content in a site that already exists | [Export and import](#move-only-the-content) | Posts, pages, comments, categories, tags, menus, and media |
 
 If your new host offers its own migration tool, check that first. It may do the whole move for you.
+
+## Copy the whole site with WordPress Studio
+
+[WordPress Studio](https://wordpress.studio/) is a free desktop app. It can copy a site from any host you can reach over SSH, a secure connection to the server, and then publish the copy to another host. SSH support is in beta.
+
+You need:
+
+- SSH access to your current host with a key, not a password. Many hosts let you add a key in their control panel. If the key has a passphrase, load it in `ssh-agent` first.
+- The folder on the server that contains `wp-config.php`, such as `/var/www/html`.
+- A single site. Studio can't copy a multisite network.
+
+### Step 1: Copy the site to your computer
+
+1. In Studio, choose **Add site**, then **Existing site**, then **Use SSH…**.
+2. Under **Host**, choose your server. If it isn't listed, choose **Add SSH host…** and enter its details.
+3. Enter the **WordPress folder** and choose **Find site**.
+4. Check that it's the right site, choose **Work locally**, and finish the setup.
+
+### Step 2: Check the copy
+
+Look at a few pages and images, and try the plugins your site depends on.
+
+### Step 3: Publish it to your new host
+
+The new host needs SSH access and WordPress already installed.
+
+1. In Studio, choose **Publish**, then **Publish somewhere else**, and connect the new host over SSH.
+2. **Check the destination before you publish.** Your old site is connected too, and publishing replaces the database, plugins, and themes at the destination.
+3. Publish, then check the new site before you switch your domain.
+
+User accounts aren't published, so create them on the new site first. Posts by anyone without an account there are credited to its first administrator.
 
 ## Copy the whole site with Reprint
 
