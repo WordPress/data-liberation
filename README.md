@@ -23,14 +23,11 @@ Start with what you have today.
 
 This turns the public pages of a website into a WordPress site on your own computer, with the design and editable blocks. It is in beta.
 
-1. Install [WordPress Studio](https://wordpress.studio/), which is free, and [turn on its command line tool](https://wordpress.studio/docs/cli/).
-2. Run this command with your site's address:
-
-   ```bash
-   studio site create --name "My site" --path ./my-site --from https://example.com/
-   ```
-
-3. Open the site address it prints, and compare each page with the original.
+1. Install [WordPress Studio](https://wordpress.studio/), which is free.
+2. Choose **Add site**, then **Import**.
+3. Enter your site's address under **Import from a website URL** and choose **Import**.
+4. Check the site's name and choose **Add site**. The import can take a few minutes.
+5. Compare each page with the original.
 
 It copies only what a visitor can see. Orders, customer accounts, drafts, and private pages stay behind, and complex layouts may need fixing by hand. Copy only sites you own or have permission to move.
 
