@@ -17,14 +17,14 @@ What doesn't: comments, the menu itself (the summary lists it for you to rebuild
 You need [Node.js](https://nodejs.org/) 18 or newer (`node --version`) and git. On Windows, run the commands below in PowerShell.
 
 ```sh
-git clone https://github.com/WordPress/wayback2wxr.git
-cd wayback2wxr && npm install --omit=dev
+git clone https://github.com/WordPress/data-liberation.git
+cd data-liberation/tools/wayback2wxr && npm install --omit=dev
 node bin/wayback2wxr.js --version
 ```
 
 In the steps below, type `node /path/to/wayback2wxr/bin/wayback2wxr.js` wherever they say `wayback2wxr`, or add a shell alias for it.
 
-Update with `git pull && npm install --omit=dev` in that folder. To remove it, delete the folder.
+Update with `git pull && npm install --omit=dev` in that folder. To remove it, delete the `data-liberation` folder.
 
 ## Run it
 
@@ -93,8 +93,8 @@ The tool waits at least a second between requests, backs off when the archive is
 You need Node.js 18 or newer and git. There is no build step: the code runs as it is.
 
 ```sh
-git clone https://github.com/WordPress/wayback2wxr.git
-cd wayback2wxr && npm install
+git clone https://github.com/WordPress/data-liberation.git
+cd data-liberation/tools/wayback2wxr && npm install
 npm test
 node bin/wayback2wxr.js --help
 ```

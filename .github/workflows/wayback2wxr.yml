@@ -1,8 +1,14 @@
-name: test
+name: wayback2wxr
 
 on:
   push:
+    branches: [trunk]
+    paths: ['tools/wayback2wxr/**', '.github/workflows/wayback2wxr.yml']
   pull_request:
+    paths: ['tools/wayback2wxr/**', '.github/workflows/wayback2wxr.yml']
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -18,11 +24,15 @@ jobs:
           - { os: windows-latest, node: 20 }
           - { os: windows-latest, node: 22 }
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: tools/wayback2wxr
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+          cache-dependency-path: tools/wayback2wxr/package-lock.json
       - run: npm ci
       - run: npm test

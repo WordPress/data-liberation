@@ -15,6 +15,7 @@ Start with what you have today.
 | A live site on Wix, Squarespace, Webflow, or another website builder | [Copy a live site](#copy-a-live-site), or follow a [platform guide](guides/README.md#platforms) to move the content without the design |
 | A WordPress site you can log in to | [WordPress to WordPress](guides/wordpress-to-wordpress.md) |
 | A WordPress site you can't log in to | Ask your host for access or a backup first, because only those contain the whole site. Otherwise, [copy the public pages](#copy-a-live-site) |
+| A WordPress blog that is gone, with no backup | [wayback2wxr](tools/wayback2wxr), which rebuilds posts and pages from the Internet Archive |
 | A static HTML site, as files or a ZIP | [Static Site Importer](https://github.com/Automattic/static-site-importer), which has a demo that runs in your browser |
 | A WordPress site built with Elementor, Divi, or another page builder | [Page builder guides](guides/README.md#page-builders) |
 | An export file from another platform | [Platform guides](guides/README.md#platforms) |
